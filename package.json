@@ -23,7 +23,9 @@
   "bin": {
     "malettre": "dist/index.js"
   },
+  "files": ["dist/"],
   "scripts": {
+    "build": "tsc && cp -r templates dist/templates",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
