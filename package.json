@@ -1,0 +1,33 @@
+{
+  "name": "malettre",
+  "version": "1.0.0",
+  "description": "Formats and structures a letter with french standards read to print.",
+  "keywords": [
+    "letter",
+    "mail",
+    "format",
+    "print"
+  ],
+  "homepage": "https://github.com/Meknassih/malettre#readme",
+  "bugs": {
+    "url": "https://github.com/Meknassih/malettre/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Meknassih/malettre.git"
+  },
+  "license": "ISC",
+  "author": "Meknassih",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "commander": "^14.0.3",
+    "eta": "^4.5.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
+  }
+}

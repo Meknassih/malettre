@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= it.title %></title>
+  <style>
+    @page {
+      size: A4;
+      margin: 2cm;
+    }
+
+    body {
+      font-family: "Courier New", monospace;
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000;
+      background: #fff;
+      width: 210mm;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      margin-bottom: 0.5em;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 1em;
+      orphans: 3;
+      widows: 3;
+    }
+
+    img {
+      max-width: 100%;
+      page-break-inside: avoid;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      page-break-inside: avoid;
+    }
+
+    ul {
+      list-style-type: none; /* Remove default markers */
+    }
+    ul li::marker {
+      content: "- ";
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    th, td {
+      border: 1px solid #000;
+      padding: 0.4em 0.6em;
+      text-align: left;
+    }
+
+    a {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    /* Show full URLs after links when printed */
+    a[href]::after {
+      content: " (" attr(href) ")";
+      font-size: 0.85em;
+      color: #444;
+    }
+
+    /* Avoid breaking sections across pages */
+    section, article, figure {
+      page-break-inside: avoid;
+    }
+
+    div.head-grid {
+      display: grid;
+      grid-gap: 16px;
+    }
+
+    p.sender-block {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    p.recipient-block {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  </style>
+</head>
+<body>
+<%= it.body %>
+</body>
+</html>
