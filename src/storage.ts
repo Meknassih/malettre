@@ -1,12 +1,15 @@
-import { open, mkdir, type FileHandle } from 'node:fs/promises';
+import { open, mkdir, type FileHandle, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { dataDir } from './config.js';
 
-export async function getAppData(name: string): Promise<Buffer | null> {
+export async function getAppData(relpath: string[]): Promise<Buffer | null> {
   let filehandle: FileHandle | null = null,
     buf: Buffer | null = null,
     readError = false;
-  const filepath = path.join(dataDir, name);
+  if (!relpath || !relpath.length || relpath.length < 1) {
+    throw new Error(`Invalid relpath ${JSON.stringify(relpath)}`);
+  }
+  const filepath = path.join(dataDir, ...relpath);
 
   try {
     filehandle = await open(filepath, "r");
@@ -32,7 +35,7 @@ export async function writeAppData(relpath: string[], data: Buffer | string): Pr
     writeError = null,
     wres: { bytesWritten: number, buffer: Buffer<ArrayBufferLike> } | null = null;
   if (!relpath || !relpath.length || relpath.length < 1) {
-    throw new Error(`Writing to invalid relpath ${JSON.stringify(relpath)}`);
+    throw new Error(`Invalid relpath ${JSON.stringify(relpath)}`);
   }
   const filepath = path.join(dataDir, ...relpath);
   console.debug("convert data to buffer")
@@ -57,4 +60,17 @@ export async function writeAppData(relpath: string[], data: Buffer | string): Pr
     return wres?.bytesWritten;
   else
     throw writeError;
+}
+
+export async function lsAppData(relpath: string[]) {
+  const dirpath = path.join(dataDir, ...relpath);
+  let entries: string[] = [];
+  try {
+    entries = await readdir(dirpath);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== "ENOENT") {
+      throw err;
+    }
+  }
+  return entries;
 }
